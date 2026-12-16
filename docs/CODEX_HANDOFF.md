@@ -19,7 +19,7 @@ Altibase Union 홈페이지는 GitHub Pages에서 운영되는 정적 홈페이�
 feature/unlisted-share
 ```
 
-Publisher Lite의 공유자료 기능은 [운영 가이드](SHARING.md)를 참고합니다. 로컬 등록과 폴더 생성을 지원하며 Cloudflare 운영 배포는 별도입니다. `main` 병합 전 리뷰가 필요합니다.
+Publisher Lite의 공유자료 기능은 [운영 가이드](SHARING.md)를 참고합니다. 콘텐츠 관리자 바로가기와 Start-Share.cmd를 지원합니다. Cloudflare 운영 배포는 로컬 Publisher Lite에서 실행합니다. `main` 병합 전 리뷰가 필요합니다.
 
 ## 현재 구현 상태
 

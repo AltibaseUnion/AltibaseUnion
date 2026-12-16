@@ -159,4 +159,4 @@ slug: "post-slug"
 
 ## 외부 링크 공유
 
-Publisher Lite에서 HTML·PDF·이미지를 검토하고 Cloudflare Pages Free 직접 업로드 폴더를 생성합니다. 홈페이지 배포와 독립적으로 운영합니다. [운영 가이드](docs/SHARING.md)
+Publisher Lite에서 HTML·PDF·이미지를 검토하고 Cloudflare Pages Free에 배포합니다. Start-Share.cmd를 실행하면 콘텐츠 관리자의 공유자료 관리 바로가기를 사용할 수 있습니다. 홈페이지 배포와 독립적으로 운영합니다. [운영 가이드](docs/SHARING.md)

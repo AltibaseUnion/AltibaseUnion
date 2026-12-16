@@ -152,4 +152,4 @@ git push origin feature/example-work
 
 ## 외부 링크 공유
 
-공유자료는 GitHub Actions와 분리합니다. Publisher Lite에서 생성한 최신 전체 폴더만 Cloudflare Pages Free에 직접 올립니다. 중단 시 과거 배포까지 확인합니다. [운영 가이드](SHARING.md)
+공유자료는 GitHub Actions와 분리합니다. Publisher Lite의 전체 배포 버튼으로 altibaseunion-share 프로젝트에 올립니다. 수동 배포 시 최신 전체 폴더만 올립니다. 중단 시 과거 배포까지 확인합니다. [운영 가이드](SHARING.md)

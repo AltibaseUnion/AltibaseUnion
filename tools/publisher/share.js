@@ -21,7 +21,10 @@ async function upload(file, item) {
   message("초안으로 저장했습니다. 검토 후 배포 대상에 포함하세요.");
 }
 const previews = [];
-function render({project,items}) {
+let snapshot;
+function render(data) {
+  snapshot = JSON.stringify(data);
+  const {project, items} = data;
   for (const url of previews.splice(0)) URL.revokeObjectURL(url);
   byId("project").value = project;
   byId("rows").replaceChildren();
@@ -69,7 +72,7 @@ function render({project,items}) {
       picker.onchange = run(() => upload(picker.files[0], item));
       picker.click();
     });
-    if (url && item.active) button("예정 링크 복사", async () => {
+    if (url && item.active) button("링크 복사", async () => {
       await navigator.clipboard.writeText(url);
       message("복사했습니다. 배포 후 실제 주소를 확인하세요.");
     });
@@ -86,5 +89,22 @@ byId("save").onclick = run(async () => {
 byId("export").onclick = run(async () => {
   const {folder} = await api("export");
   message("업로드할 폴더 · " + folder);
+});
+byId("deploy").onclick = run(async () => {
+  const {items, project} = JSON.parse(snapshot);
+  if (project !== "altibaseunion-share" || byId("project").value !== project)
+    throw Error("자동 배포에는 altibaseunion-share 주소를 저장하세요.");
+  const count = items.filter(i => i.active).length;
+  if (!confirm("altibaseunion-share.pages.dev 전체를 교체합니다. 배포 " + count +
+    "건, 제외 " + (items.length-count) + "건. 목록에 없는 자료도 운영 주소에서 사라집니다. 계속할까요?")) return;
+  if (!count && prompt("모든 운영 자료를 내립니다. 확인하려면 전체 중단을 입력하세요.") !== "전체 중단") return;
+  byId("deploy").disabled = true;
+  message("전체 배포 중입니다. 창을 닫지 마세요.");
+  try {
+    await api("deploy", {}, snapshot);
+    message("Cloudflare 배포 완료 · 반영 후 링크를 새 창에서 확인하세요. 과거 배포 주소는 별도로 관리하세요.");
+  } finally {
+    byId("deploy").disabled = false;
+  }
 });
 await run(async () => render(await api("list")))();

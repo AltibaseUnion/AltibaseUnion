@@ -3,6 +3,23 @@ import { existsSync, readFileSync, writeFileSync, mkdirSync, renameSync, copyFil
 import { homedir } from "node:os";
 import { join, extname } from "node:path";
 
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
+
+const projectName = "altibaseunion-share";
+let deploying = false;
+async function deploy(items) {
+  const folder = exportSite(items);
+  try {
+    await promisify(execFile)(process.execPath, [
+      process.env.npm_execpath, "exec", "--yes", "--package=wrangler@4.118.0", "--",
+      "wrangler", "pages", "deploy", folder, "--project-name", projectName, "--branch", "main"
+    ], {cwd:base, windowsHide:true, timeout:180000});
+  } catch {
+    throw Error("배포 결과를 확인할 수 없습니다. Cloudflare 배포 목록과 로그인 상태를 확인하세요. 로컬 폴더: " + folder);
+  }
+}
+
 const base = join(homedir(), ".altibase-union-share");
 const manifest = join(base, "library.json");
 const token = () => randomBytes(16).toString("hex");
@@ -48,9 +65,21 @@ export async function share(req, res, url, port, send) {
     chunks.push(chunk);
   }
   mkdirSync(base, { recursive: true, mode: 0o700 });
-  const data = existsSync(manifest) ? JSON.parse(readFileSync(manifest, "utf8")) : {project:"", items:[]};
+  const data = existsSync(manifest) ? JSON.parse(readFileSync(manifest, "utf8")) : {project:projectName, items:[]};
   const item = data.items.find(row => row.id === params.get("id"));
   if (action === "list") return send(res, 200, data);
+  if (deploying) throw Error("현재 배포 중입니다.");
+  if (action === "deploy") {
+    if (data.project !== projectName || Buffer.concat(chunks).toString() !== JSON.stringify(data))
+      throw Error("공유 전용 주소와 최신 목록을 확인하고 새로고침하세요.");
+    deploying = true;
+    try {
+      await deploy(data.items);
+      return send(res, 200, {ok:true});
+    } finally {
+      deploying = false;
+    }
+  }
   if (action === "export") return send(res, 200, {folder:exportSite(data.items)});
   if (action === "project") {
     const project = params.get("project") || "";

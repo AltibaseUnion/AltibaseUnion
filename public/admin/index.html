@@ -9,6 +9,8 @@
     <style>
       .analytics-link { align-items:center; background:#174ea6; border-radius:6px; bottom:18px; box-shadow:0 8px 22px rgba(15,39,71,.18); color:#fff; display:inline-flex; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif; font-size:14px; font-weight:700; gap:7px; padding:11px 15px; position:fixed; right:18px; text-decoration:none; z-index:10000; }
       .analytics-link:hover,.analytics-link:focus-visible { background:#0f2747; }
+      .share-link { bottom:70px; }
+      @media(max-width:640px){.analytics-link{right:8px;padding:8px 10px;font-size:12px}.share-link{bottom:60px}}
     </style>
   </head>
   <body>
@@ -16,5 +18,6 @@
     <script src="./editor-extensions.js"></script>
     <script src="./preview.js"></script>
     <a class="analytics-link" href="https://dash.cloudflare.com/?to=/:account/web-analytics" target="_blank" rel="noopener noreferrer" aria-label="Cloudflare 운영 통계 대시보드 새 창에서 열기">운영 통계 보기 ↗</a>
+    <a class="analytics-link share-link" href="http://localhost:4177/assets/share.html" target="_blank" rel="noopener noreferrer" title="운영 PC에서 Start-Share.cmd 실행 후 사용">공유자료 관리 ↗</a>
   </body>
 </html>

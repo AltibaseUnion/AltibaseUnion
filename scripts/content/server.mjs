@@ -382,6 +382,9 @@ async function route(req, res) {
   }
 }
 
-createServer(route).listen(port, () => {
+createServer(route).listen(port, "localhost", () => {
   console.log(`Union Publisher Lite: http://localhost:${port}`);
+  if (process.env.OPEN_SHARE === "1" && process.platform === "win32") {
+    spawn("explorer.exe", [`http://localhost:${port}/assets/share.html`], {windowsHide:true});
+  }
 });

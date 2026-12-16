@@ -91,4 +91,4 @@ Decap GitHub backend가 요구하는 proxy 경로는 `/auth`와 `/callback`입�
 
 ## 외부 링크 공유
 
-외부 링크용 파일은 웹 CMS에 첨부하지 않습니다. 운영 PC의 Publisher Lite에서 관리합니다. [운영 가이드](SHARING.md)
+운영 PC에서 Start-Share.cmd를 실행합니다. 관리자 오른쪽 아래 **공유자료 관리**를 누르면 로컬 Publisher Lite가 열립니다. 초안 등록 → 미리보기 → 배포 포함 → Cloudflare에 전체 배포 → 링크 복사 순으로 진행합니다. 일반 게시글 첨부 기능을 사용하면 파일이 공개 Git 저장소에 올라가므로 주의하세요. [운영 가이드](SHARING.md)
