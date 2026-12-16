@@ -44,12 +44,13 @@ function render(data) {
     const url = project && "https://" + project + ".pages.dev/" + item.id + "/" + (item.ext === "html" ? "" : item.file);
     append("p", url || "주소 설정 필요");
     button("미리보기", async () => {
-      const existing = row.querySelector("iframe, a");
+      const existing = row.querySelector("iframe, a[download], a.pdf-preview");
       if (existing) return existing.remove();
       const src = URL.createObjectURL(await api("preview", params));
       previews.push(src);
       if (item.ext === "pdf") {
         const link = append("a", "PDF 열기");
+        link.className = "pdf-preview";
         link.href = src;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
@@ -71,6 +72,11 @@ function render(data) {
       picker.accept = "." + item.ext;
       picker.onchange = run(() => upload(picker.files[0], item));
       picker.click();
+    });
+    if (url) button("운영 주소 열기", () => {
+      window.open(url, "_blank", "noopener,noreferrer");
+      message(item.active ? "배포한 최신 내용인지 확인하세요." :
+        "중단한 주소는 404가 표시되어야 합니다. 이전 자료가 열리면 캐시와 배포 상태를 확인하세요.");
     });
     if (url && item.active) button("링크 복사", async () => {
       await navigator.clipboard.writeText(url);
