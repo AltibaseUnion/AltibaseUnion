@@ -1,3 +1,4 @@
+import { share } from "./share.mjs";
 import { createServer } from "node:http";
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -25,7 +26,7 @@ const mimeTypes = {
 
 function send(res, status, body, type = "application/json; charset=utf-8") {
   res.writeHead(status, { "Content-Type": type });
-  res.end(typeof body === "string" ? body : JSON.stringify(body, null, 2));
+  res.end(Buffer.isBuffer(body) || typeof body === "string" ? body : JSON.stringify(body, null, 2));
 }
 
 function readBody(req) {
@@ -342,6 +343,7 @@ async function handleGit(body) {
 async function route(req, res) {
   try {
     const url = new URL(req.url || "/", `http://localhost:${port}`);
+    if (url.pathname === "/api/share") return await share(req, res, url, port, send);
     if (req.method === "GET" && url.pathname === "/") {
       return send(res, 200, readFileSync(join(staticRoot, "index.html"), "utf8"), mimeTypes[".html"]);
     }

@@ -105,3 +105,7 @@ http://localhost:4177
 ```text
 https://altibaseunion.github.io/AltibaseUnion/
 ```
+
+## 외부 링크 공유
+
+공유 원본, 관리 목록 및 배포 폴더를 Git이나 public에 넣지 않는다. 무료 정적 직접 업로드 방식을 유지하고 홈페이지 메뉴·검색·사이트맵에 연결하지 않는다. [운영 가이드](docs/SHARING.md)

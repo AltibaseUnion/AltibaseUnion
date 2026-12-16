@@ -156,3 +156,7 @@ slug: "post-slug"
 - `docs/CONTENT_GUIDE.md`: 콘텐츠 작성 규칙
 - `docs/DEPLOYMENT.md`: 배포 방법
 - `docs/DECISIONS.md`: 주요 결정과 이유
+
+## 외부 링크 공유
+
+Publisher Lite에서 HTML·PDF·이미지를 검토하고 Cloudflare Pages Free 직접 업로드 폴더를 생성합니다. 홈페이지 배포와 독립적으로 운영합니다. [운영 가이드](docs/SHARING.md)

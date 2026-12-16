@@ -149,3 +149,7 @@ git push origin feature/example-work
 - `dist/`는 빌드 산출물이므로 Git에 커밋하지 않는다.
 - `imports/`는 Publisher Lite 임시 업로드 폴더이므로 Git에 커밋하지 않는다.
 - `main`에는 직접 commit하지 않는다.
+
+## 외부 링크 공유
+
+공유자료는 GitHub Actions와 분리합니다. Publisher Lite에서 생성한 최신 전체 폴더만 Cloudflare Pages Free에 직접 올립니다. 중단 시 과거 배포까지 확인합니다. [운영 가이드](SHARING.md)

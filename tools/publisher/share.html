@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공유자료 관리 | Union Publisher Lite</title>
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+main{max-width:1040px;margin:24px auto;padding:0 16px}
+section,article{margin-bottom:16px;overflow-wrap:anywhere}
+article{border-top:1px solid var(--border);padding-top:16px}
+button{margin:4px 6px 4px 0}
+input{max-width:100%}
+iframe{width:100%;height:60vh;border:0}
+#message{position:sticky;top:0;background:var(--navy);color:white;padding:12px;overflow-wrap:anywhere}
+</style>
+<header class="app-header"><div><p class="eyebrow">Union Publisher Lite</p><h1>공유자료 관리</h1></div><a class="status" href="/">활동보고</a></header>
+<main>
+<p>주소를 아는 모든 사람이 열고 재공유할 수 있습니다. 개인정보와 내부 한정 자료는 등록하지 마세요.</p>
+<p id="message" role="status">변경은 이 PC에만 저장됩니다. 실제 반영에는 별도 배포가 필요합니다.</p>
+<section class="panel">
+<h2>1. 공유 주소 설정</h2>
+<label>Cloudflare Pages 기본 도메인에서 .pages.dev 앞부분<input id="project" placeholder="예시 union-share"></label>
+<button id="save">주소 저장</button>
+</section>
+<section class="panel">
+<h2>2. 자료 등록 및 검토</h2>
+<p>단일 HTML, PDF, PNG, JPEG, GIF, WebP · 최대 25 MiB</p>
+<input id="upload" type="file" aria-label="새 자료">
+<button id="add">초안 등록</button>
+<p id="count"></p><div id="rows"></div>
+</section>
+<section class="panel">
+<h2>3. 전체 배포 폴더 만들기</h2>
+<p>배포 대상만 포함합니다. 교체 후 검토 중인 자료와 중단한 자료는 다음 배포에서 빠집니다. 이전 배포 주소는 별도로 삭제해야 합니다.</p>
+<button id="export">배포 폴더 만들기</button>
+<p>생성된 폴더 하나만 Cloudflare Pages의 운영 환경에 직접 업로드하세요. 배포 후 링크를 확인하고 공유하세요.</p>
+</section>
+</main>
+<script type="module" src="/assets/share.js"></script>
+</html>

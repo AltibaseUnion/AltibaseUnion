@@ -78,3 +78,7 @@ Decap GitHub backend가 요구하는 proxy 경로는 `/auth`와 `/callback`입�
 - `준비됨`과 `검토 준비` 상태의 콘텐츠는 CMS 작업 브랜치에만 저장되어 운영 홈페이지에 노출되지 않습니다.
 - `게시`를 실행하면 CMS가 frontmatter의 `draft` 값을 자동으로 `false`로 바꾼 뒤 `main`에 반영합니다.
 - 기존 콘텐츠에 `draft: true`가 남아 있더라도 다시 게시하면 자동으로 공개 상태로 정리됩니다.
+
+## 외부 링크 공유
+
+외부 링크용 파일은 웹 CMS에 첨부하지 않습니다. 운영 PC의 Publisher Lite에서 관리합니다. [운영 가이드](SHARING.md)

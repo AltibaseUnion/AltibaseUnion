@@ -16,10 +16,10 @@ Altibase Union 홈페이지는 GitHub Pages에서 운영되는 정적 홈페이�
 ## 현재 주요 브랜치
 
 ```text
-feature/union-publisher-lite
+feature/unlisted-share
 ```
 
-이 브랜치에는 Union Publisher Lite 기능이 구현되어 있습니다. `main` 병합 전 리뷰가 필요합니다.
+Publisher Lite의 공유자료 기능은 [운영 가이드](SHARING.md)를 참고합니다. 로컬 등록과 폴더 생성을 지원하며 Cloudflare 운영 배포는 별도입니다. `main` 병합 전 리뷰가 필요합니다.
 
 ## 현재 구현 상태
 
@@ -73,7 +73,7 @@ Union Publisher Lite:
 
 ## 미완료 작업
 
-- `feature/union-publisher-lite` PR 생성 및 리뷰
+- `feature/unlisted-share` PR 생성 및 리뷰
 - Publisher Lite 실제 브라우저 업로드 플로우 최종 확인
 - Publisher Lite가 생성하는 Markdown 문체와 구조 품질 개선
 - 생성된 활동보고를 검토 후 `draft: false`로 공개하는 운영 절차 확정
@@ -109,5 +109,5 @@ Publisher Lite:
 
 ```text
 이 저장소의 AGENTS.md와 docs/CODEX_HANDOFF.md를 먼저 읽고,
-feature/union-publisher-lite 브랜치에서 Publisher Lite 업로드 플로우를 이어서 점검해줘.
+feature/unlisted-share 브랜치에서 Publisher Lite 업로드 플로우를 이어서 점검해줘.
 ```
