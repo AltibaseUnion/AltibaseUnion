@@ -1,5 +1,5 @@
 ---
-title: "[성명서] 유니티테크놀로지스코리아지부를 연대하는 IT 위원회 성명서"
+title: "[IT 위원회 성명서] 유니티테크놀로지스 코리아지부 연대"
 date: 2026-12-28
 slug: 202612-itcommittee-statement
 category: 공지
