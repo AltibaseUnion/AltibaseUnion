@@ -43,7 +43,7 @@ collections:
       - { label: 분류, name: category, widget: hidden, default: 공지 }
       - { label: 태그, name: tags, widget: list, required: false, default: [] }
       - { label: 중요 공지, name: important, widget: boolean, default: false }
-      - { label: 대표 이미지, name: thumbnail, widget: image, required: false }
+      - { label: 대표 이미지, name: thumbnail, widget: image, required: false, hint: 게시 중인 이미지는 미디어에서 삭제하지 마세요. 삭제했다면 다시 업로드하세요. }
       - { label: 대표 이미지 대체텍스트, name: thumbnailAlt, widget: string, required: false, hint: 비워두면 제목을 사용합니다. }
       - label: 첨부파일
         name: attachments
@@ -93,7 +93,7 @@ collections:
         pattern: ['^(?:19|20|21)[0-9]{2}-(?:0[1-9]|1[0-2])$', 'YYYY-MM 형식으로 입력하십시오.']
       - { label: 분류, name: category, widget: hidden, default: 활동보고 }
       - { label: 태그, name: tags, widget: list, required: false, default: [] }
-      - { label: 대표 이미지, name: thumbnail, widget: image, required: false }
+      - { label: 대표 이미지, name: thumbnail, widget: image, required: false, hint: 게시 중인 이미지는 미디어에서 삭제하지 마세요. 삭제했다면 다시 업로드하세요. }
       - { label: 대표 이미지 대체텍스트, name: thumbnailAlt, widget: string, required: false, hint: 비워두면 제목을 사용합니다. }
       - { label: 초안, name: draft, widget: hidden, default: false }
       - label: 본문

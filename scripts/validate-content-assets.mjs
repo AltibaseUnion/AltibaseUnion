@@ -20,7 +20,7 @@ for (const collection of ["notices", "activities"]) {
 }
 
 const markdownFiles = walk(contentRoot).filter((path) => path.endsWith(".md"));
-const assetPattern = /(?:thumbnail:\s*["']?([^\r\n"']+)|!\[[^\]]*\]\((\/AltibaseUnion\/(?:images|files)\/[^\s)"']+))/g;
+const assetPattern = /(?:thumbnail:[ \t]*["']?([^\r\n"']+)|!\[[^\]]*\]\((\/AltibaseUnion\/(?:images|files)\/[^\s)"']+))/g;
 
 for (const file of markdownFiles) {
   const source = readFileSync(file, "utf8");

@@ -145,7 +145,7 @@ git push origin feature/example-work
 
 ## 알려진 주의사항
 
-- GitHub 기본 Pages build 작업이 별도로 실패처럼 보일 수 있다. 실제 배포는 `Deploy Astro site to GitHub Pages` workflow 성공 여부를 기준으로 본다.
+- Settings → Pages → Source는 GitHub Actions로 유지합니다. deploy.yml에서 검증, 빌드, 업로드, 배포를 한 작업으로 실행합니다. 관리자 화면의 최근 배포 시각은 main 기준입니다. 실패 시 상태 링크에서 로그를 확인합니다.
 - `dist/`는 빌드 산출물이므로 Git에 커밋하지 않는다.
 - `imports/`는 Publisher Lite 임시 업로드 폴더이므로 Git에 커밋하지 않는다.
 - `main`에는 직접 commit하지 않는다.
