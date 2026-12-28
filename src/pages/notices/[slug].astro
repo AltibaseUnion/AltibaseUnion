@@ -31,7 +31,7 @@ const relatedPosts = getRelatedPosts(post, [...posts, ...await getCollection("ac
     previousPost={previousPost}
     nextPost={nextPost}
     relatedPosts={relatedPosts}
-    hasBody={post.body.trim().length > 0}
+    hasBody={(post.body ?? '').trim().length > 0}
   >
     <Content />
   </ArticleLayout>

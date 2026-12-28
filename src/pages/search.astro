@@ -3,7 +3,7 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getDescription, getPostUrl } from "../utils/content";
 const posts = [...await getCollection("notices", ({ data }) => !data.draft), ...await getCollection("activities", ({ data }) => !data.draft)];
-const searchPosts = posts.map((post) => ({ title: post.data.title, description: getDescription(post.data), body: post.body.replace(/[#>*_`\[\]()!-]/g, " ").replace(/\s+/g, " ").trim(), tags: post.data.tags, category: post.data.category, date: post.data.date.toISOString(), url: getPostUrl(post.collection, post.data.slug) }));
+const searchPosts = posts.map((post) => ({ title: post.data.title, description: getDescription(post.data), body: (post.body ?? '').replace(/[#>*_`\[\]()!-]/g, " ").replace(/\s+/g, " ").trim(), tags: post.data.tags, category: post.data.category, date: post.data.date.toISOString(), url: getPostUrl(post.collection, post.data.slug) }));
 const serializedPosts = JSON.stringify(searchPosts).replace(/</g, "\\u003c");
 ---
 <BaseLayout title="게시물 검색" description="공지사항과 활동보고를 통합 검색합니다.">
